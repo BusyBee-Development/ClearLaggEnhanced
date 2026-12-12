@@ -9,7 +9,7 @@ website: https://github.com/BusyBee-Development/ClearLaggEnhanced
 softdepend: [PlaceholderAPI, RoseStacker, WildStacker, ModernShowcase, ProtocolLib, ItemsAdder, GriefPrevention, GriefPrevention3D]
 libraries:
   - com.zaxxer:HikariCP:7.1.0
-  - org.xerial:sqlite-jdbc:3.53.4.0
+  - org.xerial:sqlite-jdbc:3.55.0.0
   - com.mysql:mysql-connector-j:9.6.0
   - net.kyori:adventure-text-minimessage:4.25.0
 

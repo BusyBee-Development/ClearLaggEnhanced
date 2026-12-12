@@ -4,8 +4,6 @@ import net.busybee.clearlaggenhanced.ClearLaggEnhanced;
 import net.busybee.clearlaggenhanced.core.Module;
 import net.busybee.clearlaggenhanced.modules.moblimiter.models.LagPreventionManager;
 import net.busybee.clearlaggenhanced.managers.EntityProtectionUtils;
-import net.busybee.clearlaggenhanced.utils.ChunkUtils;
-import org.bukkit.Chunk;
 import org.bukkit.entity.Entity;
 import org.bukkit.entity.EntityType;
 import org.bukkit.event.Cancellable;
@@ -71,14 +69,13 @@ public class MobLimiterListener implements Listener {
             return;
         }
 
-        Chunk chunk = ChunkUtils.getChunkAtIfLoaded(entity.getLocation());
-        if (chunk == null) return;
-
         EntityType entityType = entity.getType();
         Integer typeLimit = enablePerTypeLimits ? perTypeLimits.get(entityType) : null;
 
-        // One pass over the chunk gives both the total and the count of this type.
-        LagPreventionManager.ChunkCount count = limiter.countMobs(chunk, protectionContext, typeLimit != null ? entityType : null);
+        // One pass over the chunk gives both the total and the count of this type. A chunk that is
+        // still loading is counted too, so mobs spawned while it loads can't get past the cap.
+        LagPreventionManager.ChunkCount count = limiter.countMobs(entity.getLocation(), protectionContext, typeLimit != null ? entityType : null);
+        if (count == null) return;
         if (count.total() >= limiter.getMaxMobsPerChunk() || (typeLimit != null && count.ofType() >= typeLimit)) {
             event.setCancelled(true);
         }

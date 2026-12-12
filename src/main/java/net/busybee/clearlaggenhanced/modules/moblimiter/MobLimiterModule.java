@@ -6,7 +6,7 @@ import net.busybee.clearlaggenhanced.modules.moblimiter.listeners.MobLimiterList
 import net.busybee.clearlaggenhanced.modules.moblimiter.models.LagPreventionManager;
 import lombok.Getter;
 import org.bukkit.Bukkit;
-import org.bukkit.Chunk;
+import org.bukkit.Location;
 import org.bukkit.event.HandlerList;
 
 public class MobLimiterModule extends Module {
@@ -46,7 +46,7 @@ public class MobLimiterModule extends Module {
         onEnable();
     }
 
-    public boolean isMobLimitReached(Chunk chunk) {
-        return isEnabled() && lagPreventionManager != null && lagPreventionManager.isMobLimitReached(chunk);
+    public boolean isMobLimitReached(Location location) {
+        return isEnabled() && lagPreventionManager != null && lagPreventionManager.isMobLimitReached(location);
     }
 }

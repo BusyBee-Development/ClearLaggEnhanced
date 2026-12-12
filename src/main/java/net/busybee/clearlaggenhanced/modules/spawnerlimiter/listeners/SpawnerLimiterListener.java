@@ -3,8 +3,7 @@ package net.busybee.clearlaggenhanced.modules.spawnerlimiter.listeners;
 import net.busybee.clearlaggenhanced.ClearLaggEnhanced;
 import net.busybee.clearlaggenhanced.core.Module;
 import net.busybee.clearlaggenhanced.modules.moblimiter.MobLimiterModule;
-import net.busybee.clearlaggenhanced.utils.ChunkUtils;
-import org.bukkit.Chunk;
+import org.bukkit.Location;
 import org.bukkit.World;
 import org.bukkit.block.CreatureSpawner;
 import org.bukkit.event.EventHandler;
@@ -36,7 +35,7 @@ public class SpawnerLimiterListener implements Listener {
         return worldFilter.isEmpty() || worldFilter.contains(world.getName());
     }
 
-    private boolean isMobCapReached(@NotNull Chunk chunk) {
+    private boolean isMobCapReached(@NotNull Location location) {
         MobLimiterModule mobLimiterModule = plugin.getMobLimiterModule();
         if (mobLimiterModule == null) {
             return false;
@@ -46,7 +45,7 @@ public class SpawnerLimiterListener implements Listener {
             return false;
         }
 
-        return mobLimiterModule.isMobLimitReached(chunk);
+        return mobLimiterModule.isMobLimitReached(location);
     }
 
     @EventHandler(priority = EventPriority.HIGHEST, ignoreCancelled = true)
@@ -56,8 +55,7 @@ public class SpawnerLimiterListener implements Listener {
             return;
         }
 
-        Chunk chunk = ChunkUtils.getChunkAtIfLoaded(event.getLocation());
-        if (chunk != null && isMobCapReached(chunk)) {
+        if (isMobCapReached(event.getLocation())) {
             event.setCancelled(true);
             return;
         }

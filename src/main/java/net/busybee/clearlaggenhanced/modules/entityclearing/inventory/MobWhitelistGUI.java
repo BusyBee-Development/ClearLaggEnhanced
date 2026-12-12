@@ -62,7 +62,10 @@ public class MobWhitelistGUI extends InventoryGUI {
         } else {
             ConfigurationSection entriesSection = module.getEntitiesConfig().getConfigurationSection("categories." + selectedCategory + ".entries");
             if (entriesSection != null) {
-                this.allItems = new ArrayList<>(entriesSection.getKeys(false));
+                // Hide entries this server version doesn't have (e.g. FROSTBITE on a 1.21 server).
+                this.allItems = entriesSection.getKeys(false).stream()
+                        .filter(MobWhitelistGUI::existsOnServer)
+                        .collect(Collectors.toCollection(ArrayList::new));
             } else {
                 this.allItems = new ArrayList<>();
             }
@@ -231,6 +234,11 @@ public class MobWhitelistGUI extends InventoryGUI {
         String customIconName = module.getEntitiesConfig().getString("categories." + selectedCategory + ".entries." + name);
         if (customIconName != null) {
             item = XMaterial.matchXMaterial(customIconName).map(XMaterial::parseItem).orElse(null);
+            if (item == null) {
+                // Spawn eggs newer than the bundled XSeries (e.g. FROSTBITE_SPAWN_EGG on 26.4).
+                Material material = Material.matchMaterial(customIconName);
+                if (material != null && material.isItem()) item = new ItemStack(material);
+            }
         }
 
         if (item == null) {
@@ -293,6 +301,14 @@ public class MobWhitelistGUI extends InventoryGUI {
         return Arrays.stream(name.split("_"))
                 .map(word -> word.substring(0, 1).toUpperCase() + word.substring(1).toLowerCase())
                 .collect(Collectors.joining(" "));
+    }
+
+    // True when the entry is an entity type (old names included) or a material on this server.
+    private static boolean existsOnServer(String name) {
+        String upper = name.toUpperCase(Locale.ROOT);
+        if (EntityTypeNames.resolve(upper) != null) return true;
+        return Material.matchMaterial(upper) != null
+                || XMaterial.matchXMaterial(upper).map(XMaterial::isSupported).orElse(false);
     }
 
     private Set<String> getCategorizedItems() {
