@@ -2,6 +2,7 @@ package net.busybee.clearlaggenhanced.modules.moblimiter.models;
 
 import net.busybee.clearlaggenhanced.ClearLaggEnhanced;
 import net.busybee.clearlaggenhanced.core.Module;
+import net.busybee.clearlaggenhanced.managers.EntityProtectionUtils;
 import org.bukkit.Bukkit;
 import org.bukkit.Location;
 import org.bukkit.Server;
@@ -23,7 +24,6 @@ import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertNotNull;
 import static org.junit.jupiter.api.Assertions.assertNull;
 import static org.mockito.ArgumentMatchers.any;
-import static org.mockito.Mockito.RETURNS_DEEP_STUBS;
 import static org.mockito.Mockito.mock;
 import static org.mockito.Mockito.when;
 
@@ -48,8 +48,12 @@ class LagPreventionManagerTest {
         YamlConfiguration config = new YamlConfiguration();
         config.set("max-mobs-per-chunk", 3);
         when(module.getConfig()).thenReturn(config);
-        // Deep stubs: the protection checks answer "not exempt", so every mob counts.
-        return new LagPreventionManager(mock(ClearLaggEnhanced.class, RETURNS_DEEP_STUBS), module);
+        // createProtectionContext() answers null, and with no context every mob counts. (Mocking the
+        // ProtectionContext record instead fails on some JDKs: records are final and can't be retransformed.)
+        ClearLaggEnhanced plugin = mock(ClearLaggEnhanced.class);
+        EntityProtectionUtils protection = mock(EntityProtectionUtils.class);
+        when(plugin.getEntityProtectionUtils()).thenReturn(protection);
+        return new LagPreventionManager(plugin, module);
     }
 
     private static <T extends Entity> T entity(Class<T> type, EntityType entityType, World world, double x, double z) {
