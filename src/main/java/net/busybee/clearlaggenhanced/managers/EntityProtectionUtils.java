@@ -206,6 +206,17 @@ public class EntityProtectionUtils {
         return settings.protectArmored() && entity instanceof LivingEntity living && hasArmor(living);
     }
 
+    /**
+     * Whether another plugin marked this entity as its own through plugin data: an AngelChest hologram
+     * or a key in protected-pdc-keys. Read from entity clearing's settings even while that module is
+     * off, so the misc entity limiter can leave such entities alone too.
+     */
+    public boolean isMarkedByPlugin(@NotNull Entity entity) {
+        ProtectionSettings settings = cachedSettings;
+        if (hasProtectedPdcKey(entity, settings.protectedPdcKeys())) return true;
+        return settings.angelChest() && isAngelChestHologram(entity);
+    }
+
     public boolean isExemptFromMobLimits(@NotNull Entity entity, @NotNull ProtectionContext context) {
         return isExemptFromMobLimits(entity, context, true);
     }

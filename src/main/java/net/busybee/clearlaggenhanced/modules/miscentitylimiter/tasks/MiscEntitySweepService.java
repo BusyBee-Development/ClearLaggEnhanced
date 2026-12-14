@@ -204,6 +204,9 @@ public class MiscEntitySweepService {
         if (plugin.getApi().getProtections().isProtected(entity)) {
             return true;
         }
+        if (plugin.getEntityProtectionUtils().isMarkedByPlugin(entity)) {
+            return true;
+        }
         if (protectNamed) {
             if (entity.customName() != null) return true;
             if (entity instanceof Item item) {

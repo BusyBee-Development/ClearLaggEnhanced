@@ -115,7 +115,7 @@ extra-protections:
   oraxen: false
   nexo: false
   items-adder: false
-  angelchest: true
+  angelchest: false
 
   protected-entity-tags: []
   protected-pdc-keys: []
@@ -139,7 +139,7 @@ extra-protections:
 | `grief-prevention-3d` | Peaceful mobs (animals, villagers, golems, water mobs, etc., excluding hostile ones such as hoglins and shulkers) inside a claim, via [GriefPrevention3D](../integrations/griefprevention3d.md) |
 | `oraxen` / `nexo` | Entities carrying a guessed PersistentDataContainer key from these plugins — **best-effort, not verified** against their current internal formats. Most modern furniture from these plugins uses Display entities anyway, which are already covered by the global `whitelist` below regardless of these toggles. |
 | `items-adder` | Furniture and custom entities from ItemsAdder, checked through ItemsAdder's own API — see [ItemsAdder](../integrations/itemsadder.md) |
-| `angelchest` | AngelChest holograms (the floating text over death chests), found by the `angelchest:ishologram` key AngelChest puts on them — verified against AngelChest's source |
+| `angelchest` | AngelChest holograms (the floating text over death chests), found by the `angelchest:ishologram` key AngelChest puts on them — see [AngelChest](../integrations/angelchest.md) |
 | `protected-entity-tags` | Any entity carrying one of these scoreboard tags. `CLE_PROTECTED` is always protected even if it isn't listed here |
 | `protected-pdc-keys` | Any entity carrying one of these plugin data keys, written as `namespace:key` (for example `angelchest:ishologram`). Use it for plugins without their own toggle. The keys are listed under `BukkitValues` when you run `/data get entity` on the entity. Entries without a namespace are ignored |
 

@@ -91,7 +91,8 @@ public class MiscEntityLimiterListener implements Listener {
 
     // Only sees what the entity already carries when it is created, so the owning plugin has to mark it before spawning it.
     private boolean isApiProtected(@NotNull Entity entity) {
-        return plugin.getApi().getProtections().isProtected(entity);
+        return plugin.getApi().getProtections().isProtected(entity)
+                || plugin.getEntityProtectionUtils().isMarkedByPlugin(entity);
     }
 
     private boolean overCapIfAdded(@NotNull Chunk chunk, @NotNull EntityType type) {

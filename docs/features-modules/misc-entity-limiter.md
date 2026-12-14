@@ -65,10 +65,11 @@ sweep to trim a type back down to its cap, keep that type off the Entity Clearin
 
 A cap only sees an entity at the moment it spawns. Plugins that use armor stands for holograms, such
 as AngelChest, name and tag them right after spawning, so an `ARMOR_STAND` cap can stop those
-holograms from appearing. Leave `ARMOR_STAND` at `-1` if you run such a plugin.
+holograms from appearing. Leave `ARMOR_STAND` at `-1` if you run such a plugin. See [AngelChest](../integrations/angelchest.md).
 
 ## Entities protected by other plugins
 
-An entity that another plugin protects through the [Developer API](../integrations/developer-api.md)
-is left alone by both the sweep and the cap: it is never removed, it can be spawned in a chunk that
+An entity that another plugin protects through the [Developer API](../integrations/developer-api.md),
+or that carries an AngelChest hologram key (with `extra-protections.angelchest` on) or a key from `extra-protections.protected-pdc-keys` in
+`module/entity-clearing/config.yml`, is left alone by both the sweep and the cap: it is never removed, it can be spawned in a chunk that
 is already at the limit, and it does not count towards the limit for anything else.

@@ -15,7 +15,7 @@ A lag prevention plugin for Minecraft Paper, Purpur and Folia servers. It clears
 - Live TPS and memory monitoring, plus a laggy chunk finder
 - In-game admin GUI for every module
 - Native Folia support
-- PlaceholderAPI, claim plugin, ItemsAdder and RoseStacker/WildStacker integrations
+- PlaceholderAPI, claim plugin, ItemsAdder, AngelChest and RoseStacker/WildStacker integrations
 
 ## Requirements
 
