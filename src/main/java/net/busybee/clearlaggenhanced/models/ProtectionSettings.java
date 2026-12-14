@@ -2,6 +2,7 @@ package net.busybee.clearlaggenhanced.models;
 
 import net.busybee.clearlaggenhanced.utils.EntityTypeNames;
 import org.bukkit.Material;
+import org.bukkit.NamespacedKey;
 import org.bukkit.configuration.ConfigurationSection;
 import org.bukkit.entity.EntityType;
 import org.jetbrains.annotations.NotNull;
@@ -36,7 +37,9 @@ public record ProtectionSettings(
     boolean oraxen,
     boolean nexo,
     boolean itemsAdder,
+    boolean angelChest,
     Set<String> protectedEntityTags,
+    Set<NamespacedKey> protectedPdcKeys,
     Set<String> whitelist,
     Set<String> itemWhitelist
 ) {
@@ -65,6 +68,8 @@ public record ProtectionSettings(
             true,
             true,
             true,
+            true,
+            Set.of(),
             Set.of(),
             Set.of(),
             Set.of()
@@ -99,7 +104,9 @@ public record ProtectionSettings(
             mainConfig.getBoolean("extra-protections.oraxen", true),
             mainConfig.getBoolean("extra-protections.nexo", true),
             mainConfig.getBoolean("extra-protections.items-adder", true),
+            mainConfig.getBoolean("extra-protections.angelchest", true),
             normalizeExactValues(mainConfig.getStringList("extra-protections.protected-entity-tags"), false),
+            parsePdcKeys(mainConfig.getStringList("extra-protections.protected-pdc-keys")),
             resolveEntityWhitelist(entityEntries, itemEntries),
             resolveItemWhitelist(entityEntries, itemEntries)
         );
@@ -145,6 +152,24 @@ public record ProtectionSettings(
 
     public static @NotNull ProtectionSettings fromConfig(@NotNull ConfigurationSection config) {
         return fromConfig(config, config);
+    }
+
+    // "namespace:key" entries as shown in an entity's BukkitValues. Entries without a namespace or
+    // with characters a key can't hold are skipped, so a typo never protects (or breaks) anything else.
+    static @NotNull Set<NamespacedKey> parsePdcKeys(@NotNull List<String> values) {
+        Set<NamespacedKey> keys = new HashSet<>();
+        for (String value : normalizeExactValues(values, false)) {
+            if (value.indexOf(':') <= 0) {
+                continue;
+            }
+
+            NamespacedKey key = NamespacedKey.fromString(value.toLowerCase(Locale.ROOT));
+            if (key != null) {
+                keys.add(key);
+            }
+        }
+
+        return keys.isEmpty() ? Set.of() : Set.copyOf(keys);
     }
 
     private static @NotNull Set<String> normalizeExactValues(@NotNull List<String> values, boolean uppercase) {

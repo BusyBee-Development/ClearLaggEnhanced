@@ -56,7 +56,11 @@ Work through this order:
    the toggle is `true` and the mob was actually spawned by that plugin (not a vanilla mob that
    happens to look similar). With the toggle `false`, name tags don't protect those plugins' mobs,
    though the `whitelist` still does; see [MythicMobs and InfernalMobs mobs](../features-modules/entity-clearing.md#mythicmobs-and-infernalmobs-mobs).
-5. `protect-stacked-entities` only works if a [stacker plugin integration](../integrations/stacker-plugins.md)
+5. If it belongs to another plugin, run `/data get entity` on it and look under `BukkitValues`
+   for a key such as `angelchest:ishologram`. Add that key to `extra-protections.protected-pdc-keys`.
+   If hologram armor stands never appear at all, check the [Misc Entity Limiter](../features-modules/misc-entity-limiter.md):
+   an `ARMOR_STAND` cap blocks them as they spawn, before the plugin has named or tagged them.
+6. `protect-stacked-entities` only works if a [stacker plugin integration](../integrations/stacker-plugins.md)
    is installed, enabled, and actually reports the entity as stacked (stack size > 1) at clear time.
 
 ## The MSPT performance gate isn't blocking clears

@@ -5,6 +5,9 @@
 # The module is enabled/disabled in the main config.yml.
 # Be sure to check out the materials list at: https://busybeedev.net/docs/clearlaggenhanced/materials
 
+# Placement caps only see an entity as it spawns. Plugins that use armor stands for holograms
+# (AngelChest, ...) name and tag them right after, so an ARMOR_STAND cap can block those holograms.
+# Leave ARMOR_STAND at -1 if you run such a plugin.
 limits-per-chunk:
   ARMOR_STAND: -1
   BOAT: 5

@@ -1,21 +1,28 @@
+# Master copy. Every repo that syncs docs/ to busybeedev.net carries this file unchanged as
+# .github/workflows/sync-docs.yml, next to .github/scripts/sync-docs.mjs (master: sync-docs.mjs).
+# Change it here, then re-copy it into every repo.
 name: Sync docs to busybeedev.net
 
 on:
   push:
-    branches: [main]
+    # Repos use either name for their default branch; listing both keeps every copy identical.
+    branches: [main, master]
     paths:
       - "docs/**"
   workflow_dispatch: {}
+
+permissions:
+  contents: read
 
 jobs:
   sync:
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v5
 
-      - uses: actions/setup-node@v4
+      - uses: actions/setup-node@v5
         with:
-          node-version: "20"
+          node-version: "24"
 
       - name: Sync docs/ to busybeedev.net
         env:

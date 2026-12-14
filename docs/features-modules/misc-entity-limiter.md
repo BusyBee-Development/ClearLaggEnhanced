@@ -63,6 +63,10 @@ This only affects the sweep, which removes entities that already exist. A cap st
 entities of that type from being placed or spawned once the chunk is at the limit. If you want the
 sweep to trim a type back down to its cap, keep that type off the Entity Clearing whitelist.
 
+A cap only sees an entity at the moment it spawns. Plugins that use armor stands for holograms, such
+as AngelChest, name and tag them right after spawning, so an `ARMOR_STAND` cap can stop those
+holograms from appearing. Leave `ARMOR_STAND` at `-1` if you run such a plugin.
+
 ## Entities protected by other plugins
 
 An entity that another plugin protects through the [Developer API](../integrations/developer-api.md)

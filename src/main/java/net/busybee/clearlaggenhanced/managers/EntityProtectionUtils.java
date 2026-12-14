@@ -28,6 +28,7 @@ import java.util.Set;
 public class EntityProtectionUtils {
     public static final NamespacedKey BRED_KEY = new NamespacedKey("clearlaggenhanced", "bred");
     public static final String PROTECTED_TAG = "CLE_PROTECTED";
+    private static final NamespacedKey ANGELCHEST_HOLOGRAM_KEY = new NamespacedKey("angelchest", "ishologram");
     private static final List<EquipmentSlot> SADDLE_SLOTS = resolveSaddleSlots();
 
     private final ClearLaggEnhanced plugin;
@@ -112,6 +113,10 @@ public class EntityProtectionUtils {
                 return true;
             }
 
+            if (hasProtectedPdcKey(entity, settings.protectedPdcKeys())) {
+                return true;
+            }
+
             // With their toggle off, plugin mobs still fall through so player-ownership checks
             // (tamed, leashed, ridden, ...) and the explicit whitelist apply; only the name check and
             // the broad passive/all-mobs toggles are skipped, since these plugins give their mobs
@@ -138,6 +143,7 @@ public class EntityProtectionUtils {
             if (settings.oraxen() && isOraxen(entity)) return true;
             if (settings.nexo() && isNexo(entity)) return true;
             if (settings.itemsAdder() && itemsAdderHook.isItemsAdderEntity(entity)) return true;
+            if (settings.angelChest() && isAngelChestHologram(entity)) return true;
 
             if (isKeptByPlayer(entity, settings, isStacked, unprotectedPluginMob)) return true;
 
@@ -222,6 +228,7 @@ public class EntityProtectionUtils {
             boolean isStacked = stackerManager.isStacked(entity);
             if (settings.protectStacked() && isStacked) return true;
             if (hasProtectedTag(entity, settings.protectedEntityTags())) return true;
+            if (hasProtectedPdcKey(entity, settings.protectedPdcKeys())) return true;
             boolean mythic = isMythicMob(entity);
             if (settings.mythicMobs() && mythic) return true;
             boolean infernal = isInfernalMob(entity);
@@ -234,6 +241,7 @@ public class EntityProtectionUtils {
             if (settings.itemsAdder() && itemsAdderHook.isItemsAdderEntity(entity, false)) return true;
             if (settings.oraxen() && isOraxen(entity)) return true;
             if (settings.nexo() && isNexo(entity)) return true;
+            if (settings.angelChest() && isAngelChestHologram(entity)) return true;
             if (!countKeptMobs && isKeptByPlayer(entity, settings, isStacked, mythic || infernal)) return true;
         } catch (Exception e) {
             // Unlike clears, which keep what they cannot check, the limiter counts it: an error
@@ -275,6 +283,20 @@ public class EntityProtectionUtils {
 
             for (String tag : tags) {
                 if (protectedEntityTags.contains(tag)) return true;
+            }
+        } catch (Exception ignored) {}
+        return false;
+    }
+
+    // Checked by key alone, whatever the value's type. getKeys() rather than has(key), which the
+    // API we compile against only offers with a data type.
+    private boolean hasProtectedPdcKey(@NotNull Entity entity, @NotNull Set<NamespacedKey> protectedPdcKeys) {
+        if (protectedPdcKeys.isEmpty()) return false;
+        try {
+            Set<NamespacedKey> keys = entity.getPersistentDataContainer().getKeys();
+            if (keys.isEmpty()) return false;
+            for (NamespacedKey key : protectedPdcKeys) {
+                if (keys.contains(key)) return true;
             }
         } catch (Exception ignored) {}
         return false;
@@ -357,6 +379,14 @@ public class EntityProtectionUtils {
     private boolean isNexo(@NotNull Entity entity) {
         try {
             return entity.getPersistentDataContainer().has(new NamespacedKey("nexo", "id"), PersistentDataType.STRING);
+        } catch (Exception ignored) {}
+        return false;
+    }
+
+    // AngelChest marks every hologram armor stand with this key (NBTTags.IS_HOLOGRAM, stored as a string).
+    private boolean isAngelChestHologram(@NotNull Entity entity) {
+        try {
+            return entity.getPersistentDataContainer().getKeys().contains(ANGELCHEST_HOLOGRAM_KEY);
         } catch (Exception ignored) {}
         return false;
     }

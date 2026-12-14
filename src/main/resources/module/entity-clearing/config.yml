@@ -70,10 +70,17 @@ extra-protections:
   nexo: false
   # Keeps ItemsAdder furniture and custom entities, asked through ItemsAdder's own API.
   items-adder: false
+  # Keeps AngelChest holograms (the floating text over death chests).
+  angelchest: false
 
   # Protect entities that carry any of these scoreboard tags.
   # CLE_PROTECTED is always protected, e.g. /tag @e[type=cow,limit=1,sort=nearest] add CLE_PROTECTED
   protected-entity-tags: []
+
+  # Protect entities that carry any of these plugin data keys, written as "namespace:key".
+  # Use this for plugins without their own toggle above. The key is shown in the entity's
+  # BukkitValues when you run /data get entity, e.g. "angelchest:ishologram".
+  protected-pdc-keys: []
 
 worlds: []
 
