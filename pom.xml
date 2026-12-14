@@ -6,7 +6,7 @@
 
     <groupId>net.busybee.clearlaggenhanced</groupId>
     <artifactId>ClearLaggEnhanced</artifactId>
-    <version>26.12.0</version>
+    <version>26.12.1</version>
     <packaging>jar</packaging>
 
     <name>ClearLaggEnhanced</name>
